@@ -11,7 +11,7 @@ Last updated: 2026-12-14.
 - **Matching**: reference-first matching with brand-specific normalisation, variant conflict penalties (dial, size, movement), exclusion of accessories/parts/counterfeits, review queue below 0.85 confidence, duplicate grouping.
 - **Pricing and scoring**: segment-aware comparisons, landed cost (shipping, tax only where known), carry-forward daily history, transparent 0–100 deal score with "Not scored" when data is thin.
 - **Alerts**: six alert types, cooldowns, deterministic dedupe keys with a unique index, row-locked email delivery, digests, one-click unsubscribe.
-- **Jobs**: authenticated cron endpoint (6-hourly via `vercel.json`), per-provider intervals, time budget, isolated per-watch failures, provider health tracking.
+- **Jobs**: authenticated cron endpoint (daily via `vercel.json`, for Vercel Hobby; six-hourly on Pro), per-provider intervals, time budget, isolated per-watch failures, provider health tracking.
 - **Demo mode**: real catalog with clearly labeled synthetic retailers and prices when Supabase is not configured.
 - **Tests**: 94 unit tests across matching, pricing, scoring, alerts, providers, ingestion, explore filters, demo data and redirect safety.
 - **Docs**: README (setup, migrations, providers, cron, deployment, costs), `.env.example`, generated `supabase/seed.sql`.
@@ -34,5 +34,5 @@ Last updated: 2026-12-14.
 - **Delisting detection** applies only to providers that return complete result sets (eBay searches by reference). Feeds and CSV imports do not mark missing items out of stock.
 - **Currency.** Prices are stored with their currency, but scoring and stats assume a single currency (USD). There is no FX conversion.
 - **Tax estimates** use the rate a user enters, and only where the retailer is known to collect sales tax. They are not a tax calculation.
-- **Vercel Hobby** allows only daily cron jobs; the six-hour schedule needs Pro or an external scheduler.
+- **Vercel Hobby** allows only daily cron jobs, so prices are checked once a day. Six-hourly checks need Pro or an external scheduler calling `/api/cron/sync`.
 - **Paid plans** are intentionally not implemented. Limits (200 watchlist items, 50 active alerts) are in place for future tiers.

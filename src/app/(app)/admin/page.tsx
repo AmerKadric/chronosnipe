@@ -113,7 +113,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
 
       {tab === "sync" && (
         <div className="space-y-10">
-          <Section title="Data providers" description="Syncs run every six hours from the scheduler; each provider can have a longer interval. Planned providers are not connected and are never scraped." action={<ActionButton action={triggerSync.bind(null, null)} variant="default"><RefreshCw className="size-3.5" /> Run all syncs now</ActionButton>}>
+          <Section title="Data providers" description="The scheduler runs the sync once a day (see vercel.json); each provider can have a longer interval. Planned providers are not connected and are never scraped." action={<ActionButton action={triggerSync.bind(null, null)} variant="default"><RefreshCw className="size-3.5" /> Run all syncs now</ActionButton>}>
             <div className="overflow-x-auto border">
               <table className="w-full min-w-[820px] text-sm">
                 <thead><tr className="border-b text-left text-xs text-muted-foreground"><th className="px-3 py-2 font-normal">Provider</th><th className="px-3 py-2 font-normal">Kind</th><th className="px-3 py-2 font-normal">Status</th><th className="px-3 py-2 font-normal">Last success</th><th className="px-3 py-2 font-normal">Interval</th><th className="px-3 py-2"><span className="sr-only">Actions</span></th></tr></thead>
@@ -132,7 +132,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
                             <FormDialog trigger={<><Pencil className="size-3.5" /> Settings</>} triggerVariant="ghost" title={p.name} action={updateProvider} submitLabel="Save">
                               <input type="hidden" name="key" value={p.key} />
                               <CheckRow id={`p-${p.key}-en`} name="enabled" value="on" label="Enabled" defaultChecked={p.enabled} />
-                              <Field label="Sync interval (minutes)" htmlFor={`p-${p.key}-int`} hint="Minimum 15. The scheduler runs every 6 hours; shorter intervals take effect with manual syncs or a more frequent schedule."><TextInput id={`p-${p.key}-int`} name="syncIntervalMinutes" type="number" min={15} max={10080} defaultValue={p.syncIntervalMinutes} required /></Field>
+                              <Field label="Sync interval (minutes)" htmlFor={`p-${p.key}-int`} hint="Minimum 15. The scheduler runs daily; shorter intervals only take effect with manual syncs or a more frequent schedule."><TextInput id={`p-${p.key}-int`} name="syncIntervalMinutes" type="number" min={15} max={10080} defaultValue={p.syncIntervalMinutes} required /></Field>
                             </FormDialog>
                           </>
                         )}

@@ -95,7 +95,7 @@ Each listing carries a freshness label: **live** (checked within the sync window
 
 ## Scheduled jobs
 
-`vercel.json` runs `GET /api/cron/sync` every six hours (`0 */6 * * *`). Each run:
+`vercel.json` runs `GET /api/cron/sync` once a day at 09:00 UTC (`0 9 * * *`), the most often Vercel Hobby allows. On Pro, change it to `0 */6 * * *` for six-hourly checks. Each run:
 
 1. syncs every enabled, configured provider whose interval has elapsed (per-provider interval, editable in Admin),
 2. evaluates all active alerts against the changes, and
@@ -115,7 +115,7 @@ Alerts never double-send: each alert has a cooldown, and each event has a determ
 2. Add the environment variables from `.env.example` (Production and Preview). Keep `SUPABASE_SERVICE_ROLE_KEY`, `CRON_SECRET`, `RESEND_API_KEY` and provider secrets as server-only variables. Never prefix them with `NEXT_PUBLIC_`.
 3. Set `NEXT_PUBLIC_SITE_URL` to the production URL and add its `/auth/callback**` to Supabase's redirect allow-list.
 4. Verify a sending domain in Resend and set `ALERT_FROM_EMAIL` on it.
-5. Deploy. The cron job registers from `vercel.json`. Hobby plans allow daily crons only; use Pro for the six-hour schedule, or call the endpoint from another scheduler.
+5. Deploy. The cron job registers from `vercel.json`. It is daily so it works on Hobby; on Pro, or with an external scheduler calling the endpoint, you can run it every six hours.
 
 ## How deal scores work
 
@@ -149,13 +149,13 @@ Typical monthly costs for a small deployment (check current pricing):
 
 | Service | Free tier | When you outgrow it |
 | --- | --- | --- |
-| Vercel | Hobby: free, daily cron only | Pro, about $20/user/month, needed for the 6-hour cron |
+| Vercel | Hobby: free, daily cron only | Pro, about $20/user/month, allows a 6-hour cron |
 | Supabase | Free: 500 MB database, 1 GB storage; pauses after a week of inactivity | Pro from about $25/month |
 | Resend | Free: 3,000 emails/month, 100/day | From about $20/month |
 | eBay Browse API | Free within the default call limits | Request a higher limit through eBay's application growth check |
 | WatchCharts API | Paid licence | Priced by WatchCharts |
 
-The bundled catalog has 17 references. Each six-hour sync makes roughly one eBay call per reference, which is well within free limits.
+The bundled catalog has 17 references. Each sync makes roughly one eBay call per reference, which is well within free limits.
 
 ## Project layout
 
